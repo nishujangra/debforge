@@ -19,7 +19,8 @@ section(){ echo -e "\n${BOLD}${BLUE}===== $* =====${NC}\n" >&2; }
 section "Building debforge package"
 
 # Clean up previous build
-BUILD_DIR="build/debforge_1.0.0_all"
+VERSION="$(awk '/^Version:/ {print $2}' DEBIAN/control)"
+BUILD_DIR="build/debforge_${VERSION}_all"
 if [[ -d "${BUILD_DIR}" ]]; then
     info "Cleaning up previous build directory"
     rm -rf "${BUILD_DIR}"
@@ -49,7 +50,7 @@ cp DEBIAN/prerm "${BUILD_DIR}/DEBIAN/"
 cp DEBIAN/postrm "${BUILD_DIR}/DEBIAN/"
 
 # Build the package
-OUTPUT="debforge_1.0.0.deb"
+OUTPUT="debforge_${VERSION}.deb"
 info "Building .deb package: ${OUTPUT}"
 
 if ! dpkg-deb --build "${BUILD_DIR}" "${OUTPUT}"; then
